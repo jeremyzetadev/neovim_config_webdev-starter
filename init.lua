@@ -39,6 +39,7 @@ require('lazy').setup({
   require 'plugins.ui',
   require 'plugins.refactor',
   require 'plugins.bufferline',
+  require 'plugins.navic',
   require 'plugins.lualine',
   require 'plugins.none-ls',
   --require 'plugins.colorscheme',

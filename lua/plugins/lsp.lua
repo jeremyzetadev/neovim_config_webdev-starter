@@ -288,6 +288,14 @@ return { -- LSP Configuration & Plugins
     -- Ensure the servers and tools above are installed
     require('mason').setup()
 
+    -- C#: enabled only once csharp-ls is installed (it needs the .NET SDK).
+    --   dotnet tool install -g csharp-ls   (or :MasonInstall csharp-language-server)
+    -- Checked after mason.setup() so Mason's bin dir is already on PATH.
+    -- Attaches only inside a folder with a .sln/.slnx/.csproj.
+    if vim.fn.executable 'csharp-ls' == 1 then
+      vim.lsp.enable 'csharp_ls'
+    end
+
     -- You can add other tools here that you want Mason to install
     -- for you, so that they are available from within Neovim.
     local ensure_installed = vim.tbl_keys(servers or {})

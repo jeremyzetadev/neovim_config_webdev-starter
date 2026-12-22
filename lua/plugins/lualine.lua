@@ -59,17 +59,22 @@ return {
       path = 0,           -- 0 = just filename, 1 = relative path, 2 = absolute path
     }
 
-    -- Custom Treesitter Component to show current function/class context
-    local treesitter_context = {
+    -- Current function/class/method:
+    --   * LSP languages (C/C++/JS/TS/C#/...) via nvim-navic
+    --   * VBA / Visual Basic (filetype "vb") via a simple scanner (no LSP exists)
+    local code_context = {
       function()
-        local ok, ts = pcall(require, 'nvim-treesitter')
-        if not ok then return '' end
-        return ts.statusline({
-          indicator_size = 60, -- Max character width for the function text
-          type_patterns = { 'class', 'function', 'method' }
-        }) or ''
+        if vim.bo.filetype == 'vb' then
+          return require('core.vba_context').get_location()
+        end
+        return require('nvim-navic').get_location()
       end,
-      color = { fg = colors.cyan }, -- Color style matching your theme
+      cond = function()
+        if vim.bo.filetype == 'vb' then return true end
+        local ok, navic = pcall(require, 'nvim-navic')
+        return ok and navic.is_available()
+      end,
+      color = { fg = colors.cyan },
     }
 
     local hide_in_width = function()
@@ -109,7 +114,7 @@ return {
       sections = {
         lualine_a = { mode },
         lualine_b = { 'branch' },
-        lualine_c = { treesitter_context }, -- Added component here
+        lualine_c = { code_context },
         lualine_x = { diagnostics, diff, { 'encoding', cond = hide_in_width }, { 'filetype', cond = hide_in_width } },
         lualine_y = { 'location' },
         lualine_z = { 'progress' },
