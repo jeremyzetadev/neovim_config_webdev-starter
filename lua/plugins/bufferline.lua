@@ -46,7 +46,7 @@ return {
         minimum_padding = 1,
         maximum_padding = 5,
         maximum_length = 15,
-        sort_by = 'insert_at_end',    --insert_after_current'
+        sort_by = 'insert_at_end',     --'insert_after_current'
       },
       highlights = {
         separator = {
