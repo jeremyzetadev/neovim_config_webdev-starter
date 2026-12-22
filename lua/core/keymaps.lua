@@ -4,27 +4,9 @@
 -- For conciseness
 local opts = { noremap = true, silent = true }
 
-
--- Copy current path to clipboard
--- need xclip - install at linux cli
-vim.opt.clipboard = "unnamedplus"
--- if vim.fn.has('wsl')==1 then
---     vim.api.nvim_create_autocmd('TextYankPost',{
---         group = vim.api.nvim_create_augroup('Yank',{ clear = true }),
---         callback = function()
---             vim.fn.system('clip.exe',vim.fn.getreg('"'))
---         end,
---     })
--- end
-local function insertFullPath()
-    local filepath = vim.fn.expand('%:p')
-    vim.fn.setreg('+',filepath) --  write to clipboard
-end
-vim.keymap.set('n', "<leader>pc", insertFullPath, opts)
-
 -- Setting mapleader
--- vim.keymap.set('n',"]", "/{<Enter>")
--- vim.keymap.set('n',"[", "/{<Enter>")
+--vim.keymap.set('n',"[", "/{<Enter>")
+--vim.keymap.set('n',"]", "/{<Enter>")
 vim.keymap.set('n',"'f1", [[:cd /mnt/c/Users/Senpai/Desktop/Practice/<cr>]])
 vim.keymap.set('n',"'f2", [[:cd /mnt/c/Users/Senpai/Desktop/Practice/HTML_CSS/test2/HTML_CSS<cr>]])
 vim.keymap.set('n',"'f3", [[:cd C:\Users\Senpai\Desktop\Practice\React<cr>]])
@@ -53,13 +35,30 @@ vim.keymap.set('n',"'n", [[:nohl<cr>]])
 vim.keymap.set('i',"<A-[>", [[{}<left><cr><esc>O]], {noremap =true, silent=true})
 
 --for quick fix (grr to queue) (to change use :cdo s/old/new/gc)
-vim.keymap.set('n',"grn", [[:cnext<CR>]], opts)
-vim.keymap.set('n',"grp", [[:cprevious<CR>]], opts)
+vim.keymap.set('n',"<leader>cn", [[:cnext<CR>]])
+vim.keymap.set('n',"<leader>cp", [[:cprevious<CR>]])
 
 -- Set leader key
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+
+-- Copy current path to clipboard
+-- need xclip - install at linux cli
+vim.opt.clipboard = "unnamedplus"
+-- if vim.fn.has('wsl')==1 then
+--     vim.api.nvim_create_autocmd('TextYankPost',{
+--         group = vim.api.nvim_create_augroup('Yank',{ clear = true }),
+--         callback = function()
+--             vim.fn.system('clip.exe',vim.fn.getreg('"'))
+--         end,
+--     })
+-- end
+local function insertFullPath()
+    local filepath = vim.fn.expand('%:p')
+    vim.fn.setreg('+',filepath) --  write to clipboard
+end
+vim.keymap.set('n', "<leader>pc", insertFullPath, opts)
 
 -- nvim tree 
 -- vim.keymap.set('n',"<Leader>t", ":NvimTreeToggle<Return>", opts)
@@ -69,8 +68,8 @@ vim.g.maplocalleader = ' '
 vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 
 -- Allow moving the cursor through wrapped lines with j, k
-vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
-vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
+-- vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
+-- vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- clear highlights
 vim.keymap.set('n', '<Esc>', ':noh<CR>', opts)
@@ -95,10 +94,13 @@ vim.keymap.set('n', '<C-u>', '<C-u>zz', opts)
 -- Find and center
 vim.keymap.set('n', 'n', 'nzzzv')
 vim.keymap.set('n', 'N', 'Nzzzv')
+--JP setup needs RE-RENDERS
+vim.keymap.set('n', 'n', 'nzzzv:mode<CR>')
+vim.keymap.set('n', 'N', 'Nzzzv:mode<CR>')
 
 -- Buffers
--- vim.keymap.set('n', '<Tab>', ':bnext<CR>', opts)
--- vim.keymap.set('n', '<S-Tab>', ':bprevious<CR>', opts)
+--vim.keymap.set('n', '<Tab>', ':bnext<CR>', opts)
+--vim.keymap.set('n', '<S-Tab>', ':bprevious<CR>', opts)
 vim.keymap.set('n', '<leader>x', ':Bdelete!<CR>', opts)   -- close buffer
 vim.keymap.set('n', '<leader>b', '<cmd> enew <CR>', opts) -- new buffer
 
@@ -124,10 +126,10 @@ vim.keymap.set('v', '<', '<gv', opts)
 vim.keymap.set('v', '>', '>gv', opts)
 
 -- Move text up and down
--- vim.keymap.set('n', '<A-k>', ':m .-2<CR>==',opts)
--- vim.keymap.set('n', '<A-j>', ':m .+1<CR>==',opts)
--- vim.keymap.set('v', '<A-k>', ":m '<-2<CR>gv=gv",opts)
--- vim.keymap.set('v', '<A-j>', ":m '>+1<CR>gv=gv",opts)
+vim.keymap.set('n', '<A-k>', ':m .-2<CR>==',opts)
+vim.keymap.set('n', '<A-j>', ':m .+1<CR>==',opts)
+vim.keymap.set('v', '<A-k>', ":m '<-2<CR>gv=gv",opts)
+vim.keymap.set('v', '<A-j>', ":m '>+1<CR>gv=gv",opts)
 
 -- Keep last yanked when pasting
 vim.keymap.set('v', 'p', '"_dP', opts)
@@ -151,6 +153,10 @@ vim.keymap.set('n', '<leader>do', function()
     vim.diagnostic.enable(false)
   end
 end)
+
+-- Git diff shortcut
+vim.keymap.set('n', 'go', ':diffget<CR>', {desc=''})
+-- vim.keymap.set('n', 'gr', ':diffput<CR>', {desc=''}) update leftside since its main ref no need to update it unless merge?
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'Go to previous diagnostic message' })

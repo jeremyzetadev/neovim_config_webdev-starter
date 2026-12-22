@@ -57,7 +57,7 @@ require('lazy').setup({
   -- require 'plugins.chatgpt',
   --require 'plugins.aerial',
   require 'plugins.vim-tmux-navigator',
-  -- require 'plugins.barbar'
+  --require 'plugins.barbar'    --conflicting with plugins.bufferline
 }, {
   ui = {
     -- If you have a Nerd Font, set icons to an empty table which will use the
@@ -100,8 +100,7 @@ if file_exists(session_file) then
   vim.cmd('source ' .. session_file)
 end
 
-
--- Set Variable color name
+-- Set color groups name example variable color/parameter color
 -- vim.api.nvim_set_hl(0, 'TSVariable', { fg = '#BD93F9' }) -- Purple
 -- vim.api.nvim_set_hl(0, 'TSParameter', { fg = '#afafff' }) -- lightPurple
 -- vim.api.nvim_set_hl(0, '@variable', { fg = '#afafff' }) -- Purple
@@ -110,10 +109,7 @@ end
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
 
--- vim.api.nvim_set_hl(0, 'DiffAdd', { bg = '#2e4c3b', fg = '#6bc285' }) -- 追加行
--- vim.api.nvim_set_hl(0, 'DiffChange', { bg = '#34384c', fg = '#8897f4' }) -- 変更行
--- vim.api.nvim_set_hl(0, 'DiffDelete', { bg = '#52292a', fg = '#e57b7b' }) -- 削除行
--- vim.api.nvim_set_hl(0, 'DiffText', { bg = '#255e75', fg = '#7dcfff' }) -- 変更箇所の詳細ハイライト
+-- Set custom diff highlight colors
 vim.api.nvim_set_hl(0, 'DiffAdd', {fg = 'NONE', bg = '#2e4b2e', bold = true}) -- Soft green for additions
 vim.api.nvim_set_hl(0, 'DiffDelete', {fg = 'NONE', bg = '#4c1e15', bold = true}) -- Soft red for deletions
 vim.api.nvim_set_hl(0, 'DiffChange', {fg = 'NONE', bg = '#2b3e50', bold = true}) -- Soft blue for change lines
