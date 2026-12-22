@@ -66,6 +66,11 @@ Install ripgrep and fdfind
 
 ## Need to fix refactor(some areas work/ some doesnt)
 
+## For dotnet C# reference
+1. Install the .NET SDK, e.g. sudo apt install dotnet-sdk-8.0.
+2. Install the server with dotnet tool install -g csharp-ls and make sure ~/.dotnet/tools is on your PATH. Or run :MasonInstall csharp-language-server in Neovim instead.
+3. Open a .cs file inside a folder that has a .sln or .csproj. csharp-ls won't start for a loose .cs file. The breadcrumb then shows up through navic like the other languages.
+
 
 
 
