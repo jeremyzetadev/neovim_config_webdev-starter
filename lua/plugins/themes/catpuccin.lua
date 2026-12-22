@@ -1,10 +1,10 @@
 return 
 {
   "catppuccin/nvim",
-  name = "catppuccin",
+  name="catpuccin",
   priority = 1000,
   config = function()
-          require("catppuccin").setup({
+      require("catppuccin").setup({
           -- ... other configuration options ...
           custom_highlights = function(colors)
               return {
@@ -17,7 +17,6 @@ return
               }
           end,
       })
-
 
     -- setup must be called before loading
     vim.cmd.colorscheme "catppuccin"

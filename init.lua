@@ -22,10 +22,12 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Define a table of theme modules
 local themes = {
+  tokyonight = 'plugins.themes.tokyonight',
   catpuccin = 'plugins.themes.catpuccin',
   nord = 'plugins.themes.nord',
   onedark = 'plugins.themes.onedark',
 }
+
 
 -- Setup plugins
 require('lazy').setup({
@@ -37,11 +39,12 @@ require('lazy').setup({
   require 'plugins.ui',
   require 'plugins.refactor',
   require 'plugins.bufferline',
+  require 'plugins.navic',
   require 'plugins.lualine',
   require 'plugins.none-ls',
   --require 'plugins.colorscheme',
   --require 'plugins.alpha',
-  --require 'plugins.indent-blankline',
+  require 'plugins.indent-blankline',
   require 'plugins.lazygit',
   require 'plugins.comment',
   require 'plugins.debug',
@@ -111,7 +114,7 @@ vim.api.nvim_set_hl(0, 'DiffAdd', {fg = 'NONE', bg = '#2e4b2e', bold = true}) --
 vim.api.nvim_set_hl(0, 'DiffDelete', {fg = 'NONE', bg = '#4c1e15', bold = true}) -- Soft red for deletions
 vim.api.nvim_set_hl(0, 'DiffChange', {fg = 'NONE', bg = '#2b3e50', bold = true}) -- Soft blue for change lines
 vim.api.nvim_set_hl(0, 'DiffText', {bg = '#FABD2F', fg = '#1D2021', bold = true}) -- Bright yellow for change character
-      
+
 -- japanese encoding to show the characters normally in the terminal
 vim.o.encoding = 'utf-8'
 vim.o.fileencodings = 'utf-8,cp932,euc-jp,shift-jis'

@@ -1,6 +1,9 @@
 -- Keymaps for better default experience
 
 
+-- For conciseness
+local opts = { noremap = true, silent = true }
+
 -- Setting mapleader
 --vim.keymap.set('n',"[", "/{<Enter>")
 --vim.keymap.set('n',"]", "/{<Enter>")
@@ -14,21 +17,20 @@ vim.keymap.set('n',"tq", [[:q!<CR> <esc>]])
 vim.keymap.set('n',"<A-q>", [[:bprev<CR>]])
 vim.keymap.set('n',"<A-e>", [[:bnext<CR>]])
 vim.keymap.set('n',"eo", [[:!start explorer /select,%:p<CR>]])
-vim.keymap.set('n',"k", "kzz")
-vim.keymap.set('n',"j", "jzz")
-vim.keymap.set('n',"}", "}zz")
-vim.keymap.set('n',"{", "{zz")
---JP setup needs RE-RENDERS
---vim.keymap.set('n',"kzz:mode<CR>", "kzz")
---vim.keymap.set('n',"jzz:mode<CR>", "jzz")
---vim.keymap.set('n',"}zz:mode<CR>", "}zz")
---vim.keymap.set('n',"{zz:mode<CR>", "{zz")
+vim.keymap.set('n',"k", "kzz", opts)
+vim.keymap.set('n',"j", "jzz", opts)
+vim.keymap.set('n',"}", "}zz",opts)
+vim.keymap.set('n',"{", "{zz",opts)
+-- vim.keymap.set('n',"s", "i_<esc>r",{noremap=true, silent=true})
+vim.keymap.set('n', 's', function()
+  local char = vim.fn.nr2char(vim.fn.getchar())
+  vim.cmd("normal! a" .. char)
+end, { silent = true, desc = "Insert a single character" })
 
 -- Set ctrl+z to undo to avoid quitting vim
 vim.keymap.set('n',"<C-z>","u")
--- remove highlight from / ? (find command highlights)
 vim.keymap.set('n',"'n", [[:nohl<cr>]])
--- Set bracket adder and set inside cursor
+-- Set brackets adder and set inside cursor
 --vim.keymap.set('n',"<A-[>", [[a{}<left><cr><esc>O]])
 vim.keymap.set('i',"<A-[>", [[{}<left><cr><esc>O]], {noremap =true, silent=true})
 
@@ -40,8 +42,6 @@ vim.keymap.set('n',"<leader>cp", [[:cprevious<CR>]])
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
--- For conciseness
-local opts = { noremap = true, silent = true }
 
 -- Copy current path to clipboard
 -- need xclip - install at linux cli
@@ -81,7 +81,8 @@ vim.keymap.set('n', '<C-s>', '<cmd> w <CR>', opts)
 vim.keymap.set('n', '<leader>sn', '<cmd>noautocmd w <CR>', opts)
 
 -- quit file
-vim.keymap.set('n', '<C-q>', '<cmd> q <CR>', opts)
+-- vim.keymap.set('n', '<C-q>', '<cmd> q <CR>', opts)
+vim.keymap.set('n', '<C-q>', ':copen<CR>', opts)
 
 -- delete single character without copying into register
 vim.keymap.set('n', 'x', '"_x', opts)
@@ -147,21 +148,21 @@ vim.keymap.set('n', '<leader>do', function()
   diagnostics_active = not diagnostics_active
 
   if diagnostics_active then
-    vim.diagnostic.enable(0)
+    vim.diagnostic.enable()
   else
     vim.diagnostic.enable(false)
   end
 end)
 
 -- Git diff shortcut
-vim.keymaps.set('n', 'go', ':diffget<CR>', {desc=''})
--- vim.keymaps.set('n', 'gr', ':diffput<CR>', {desc=''}) update leftside since its main ref no need to update it unless merge?
+vim.keymap.set('n', 'go', ':diffget<CR>', {desc=''})
+-- vim.keymap.set('n', 'gr', ':diffput<CR>', {desc=''}) update leftside since its main ref no need to update it unless merge?
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'Go to previous diagnostic message' })
 vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = 'Go to next diagnostic message' })
-vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float, { desc = 'Open floating diagnostic message' })
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostics list' })
+vim.keymap.set('n', '<leader>dm', vim.diagnostic.open_float, { desc = 'Open floating diagnostic message' })
+vim.keymap.set('n', '<leader>dq', vim.diagnostic.setloclist, { desc = 'Open diagnostics list' })
 
 -- Save and load session
 vim.keymap.set('n', '<leader>ss', ':mksession! .session.vim<CR>', { noremap = true, silent = false })

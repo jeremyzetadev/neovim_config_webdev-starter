@@ -106,7 +106,7 @@ return { -- LSP Configuration & Plugins
     capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
 
     -- Enable the following language servers
-    local servers = {
+    local servers = {  
       lua_ls = {
         -- cmd = {...},
         -- filetypes { ...},
@@ -211,66 +211,90 @@ return { -- LSP Configuration & Plugins
 					end,
 				},
         ts_ls = {
-            root_dir = function(...)
-                return require("lspconfig.util").root_pattern(".git")(...)
-            end,
-            single_file_support = false,
-            settings = {
-                typescript = {
-                    inlayHints = {
-                        includeInlayParameterNameHints = "literal",
-                        includeInlayParameterNameHintsWhenArgumentMatchesName = false,
-                        includeInlayFunctionParameterTypeHints = true,
-                        includeInlayVariableTypeHints = false,
-                        includeInlayPropertyDeclarationTypeHints = true,
-                        includeInlayFunctionLikeReturnTypeHints = true,
-                        includeInlayEnumMemberValueHints = true,
-                    },
-                },
-                javascript = {
-                    inlayHints = {
-                        includeInlayParameterNameHints = "all",
-                        includeInlayParameterNameHintsWhenArgumentMatchesName = false,
-                        includeInlayFunctionParameterTypeHints = true,
-                        includeInlayVariableTypeHints = true,
-                        includeInlayPropertyDeclarationTypeHints = true,
-                        includeInlayFunctionLikeReturnTypeHints = true,
-                        includeInlayEnumMemberValueHints = true,
-                    },
-                },
-            },
+            -- root_dir = function(...)
+            --     return require("lspconfig.util").root_pattern(".git")(...)
+            -- end,
+            -- single_file_support = false,
+            -- settings = {
+            --     typescript = {
+            --         inlayHints = {
+            --             includeInlayParameterNameHints = "literal",
+            --             includeInlayParameterNameHintsWhenArgumentMatchesName = false,
+            --             includeInlayFunctionParameterTypeHints = true,
+            --             includeInlayVariableTypeHints = false,
+            --             includeInlayPropertyDeclarationTypeHints = true,
+            --             includeInlayFunctionLikeReturnTypeHints = true,
+            --             includeInlayEnumMemberValueHints = true,
+            --         },
+            --     },
+            --     javascript = {
+            --         inlayHints = {
+            --             includeInlayParameterNameHints = "all",
+            --             includeInlayParameterNameHintsWhenArgumentMatchesName = false,
+            --             includeInlayFunctionParameterTypeHints = true,
+            --             includeInlayVariableTypeHints = true,
+            --             includeInlayPropertyDeclarationTypeHints = true,
+            --             includeInlayFunctionLikeReturnTypeHints = true,
+            --             includeInlayEnumMemberValueHints = true,
+            --         },
+            --     },
+            -- },
         },
       --cssls = {},
       emmet_language_server = {},
+      clangd = {},
     }
 
 
     -- require('lspconfig').cssmodules_ls.setup{}
     -- require('lspconfig').html.setup{}
-    require('lspconfig').emmet_language_server.setup{}
-    require('lspconfig').tailwindcss.setup{}
-    require('lspconfig').ts_ls.setup{
-  init_options = {
-    plugins = {
-      {
-        name = "@vue/typescript-plugin",
-        location = "/usr/local/lib/node_modules/@vue/typescript-plugin",
-        languages = {"html", "css", "javascript", "typescript", "vue"},
-      },
-    },
-  },
-    filetypes = {
-      'javascript',
-      'javascriptreact',
-      'javascript.jsx',
-      'typescript',
-      'typescriptreact',
-      'typescript.tsx',
-    },
-}
+--     require('lspconfig').css_variables.setup{}
+--     require('lspconfig').clangd.setup{}
+--     require('lspconfig').emmet_language_server.setup{}
+--     require('lspconfig').tailwindcss.setup{}
+--     require('lspconfig').ts_ls.setup{
+--   init_options = {
+--     plugins = {
+--       {
+--         name = "@vue/typescript-plugin",
+--         location = "/usr/local/lib/node_modules/@vue/typescript-plugin",
+--         languages = {"html", "css", "javascript", "typescript", "vue"},
+--       },
+--     },
+--   },
+--     filetypes = {
+--       'javascript',
+--       'javascriptreact',
+--       'javascript.jsx',
+--       'typescript',
+--       'typescriptreact',
+--       'typescript.tsx',
+--     },
+-- }
+    local serverslsp = {
+        'css_variables',
+        'clangd',
+        'emmet_language_server',
+        'tailwindcss',
+        'ts_ls'
+    }
+
+    for _, lsp in ipairs(serverslsp) do
+        vim.lsp.enable(lsp)
+    end
+
+
         
     -- Ensure the servers and tools above are installed
     require('mason').setup()
+
+    -- C#: enabled only once csharp-ls is installed (it needs the .NET SDK).
+    --   dotnet tool install -g csharp-ls   (or :MasonInstall csharp-language-server)
+    -- Checked after mason.setup() so Mason's bin dir is already on PATH.
+    -- Attaches only inside a folder with a .sln/.slnx/.csproj.
+    if vim.fn.executable 'csharp-ls' == 1 then
+      vim.lsp.enable 'csharp_ls'
+    end
 
     -- You can add other tools here that you want Mason to install
     -- for you, so that they are available from within Neovim.
@@ -279,8 +303,7 @@ return { -- LSP Configuration & Plugins
       'stylua', -- Used to format lua code
     })
     require('mason-tool-installer').setup { ensure_installed = ensure_installed }
-
-    require('mason-lspconfig').setup {
+        require('mason-lspconfig').setup {
       handlers = {
         function(server_name)
           local server = servers[server_name] or {}
