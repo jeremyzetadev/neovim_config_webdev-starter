@@ -108,3 +108,16 @@ end
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
+
+-- vim.api.nvim_set_hl(0, 'DiffAdd', { bg = '#2e4c3b', fg = '#6bc285' }) -- 追加行
+-- vim.api.nvim_set_hl(0, 'DiffChange', { bg = '#34384c', fg = '#8897f4' }) -- 変更行
+-- vim.api.nvim_set_hl(0, 'DiffDelete', { bg = '#52292a', fg = '#e57b7b' }) -- 削除行
+-- vim.api.nvim_set_hl(0, 'DiffText', { bg = '#255e75', fg = '#7dcfff' }) -- 変更箇所の詳細ハイライト
+vim.api.nvim_set_hl(0, 'DiffAdd', {fg = 'NONE', bg = '#2e4b2e', bold = true}) -- Soft green for additions
+vim.api.nvim_set_hl(0, 'DiffDelete', {fg = 'NONE', bg = '#4c1e15', bold = true}) -- Soft red for deletions
+vim.api.nvim_set_hl(0, 'DiffChange', {fg = 'NONE', bg = '#2b3e50', bold = true}) -- Soft blue for change lines
+vim.api.nvim_set_hl(0, 'DiffText', {bg = '#FABD2F', fg = '#1D2021', bold = true}) -- Bright yellow for change character
+
+-- japanese encoding to show the characters normally in the terminal
+vim.o.encoding = 'utf-8'
+vim.o.fileencodings = 'utf-8,cp932,euc-jp,shift-jis'

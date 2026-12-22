@@ -59,6 +59,19 @@ return {
       path = 0,           -- 0 = just filename, 1 = relative path, 2 = absolute path
     }
 
+    -- Custom Treesitter Component to show current function/class context
+    local treesitter_context = {
+      function()
+        local ok, ts = pcall(require, 'nvim-treesitter')
+        if not ok then return '' end
+        return ts.statusline({
+          indicator_size = 60, -- Max character width for the function text
+          type_patterns = { 'class', 'function', 'method' }
+        }) or ''
+      end,
+      color = { fg = colors.cyan }, -- Color style matching your theme
+    }
+
     local hide_in_width = function()
       return vim.fn.winwidth(0) > 100
     end
@@ -96,7 +109,7 @@ return {
       sections = {
         lualine_a = { mode },
         lualine_b = { 'branch' },
-        lualine_c = { filename },
+        lualine_c = { treesitter_context }, -- Added component here
         lualine_x = { diagnostics, diff, { 'encoding', cond = hide_in_width }, { 'filetype', cond = hide_in_width } },
         lualine_y = { 'location' },
         lualine_z = { 'progress' },
@@ -114,3 +127,4 @@ return {
     }
   end,
 }
+
